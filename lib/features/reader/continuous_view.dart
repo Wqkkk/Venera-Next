@@ -935,45 +935,12 @@ class ContinuousModeState extends State<ReaderContinuousView>
     return const SizedBox(height: 48);
   }
 
-  String _chapterTitle(int chapter) {
-    return widget.chapterTitle(chapter);
-  }
-
   Widget _buildChapterDivider(
     BuildContext context,
     WaterfallImageRef imageRef,
   ) {
-    if (!crossChapter || !imageRef.isFirstInSegment) {
-      return const SizedBox();
-    }
-    // The first loaded segment is not stable: prefetch can prepend an earlier
-    // chapter. Always reserve its title before any image finishes decoding.
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
-      child: Center(
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: context.colorScheme.surfaceContainerHighest.toOpacity(0.72),
-            borderRadius: BorderRadius.circular(999),
-            border: Border.all(
-              color: context.colorScheme.outlineVariant.toOpacity(0.7),
-            ),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-            child: Text(
-              'Continue to @chapter'.tlParams({
-                'chapter': _chapterTitle(imageRef.position.chapter),
-              }),
-              style: TextStyle(
-                color: context.colorScheme.onSurfaceVariant,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
+    // 本机定制：隐藏“继续阅读 @chapter”章节分隔
+    return const SizedBox(height: 8);
   }
 
   void onScroll() {
